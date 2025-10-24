@@ -8,3 +8,7 @@
 
 - Ping the bot and ask it "what is [insert Wikipedia page title]" ("@bot what is [thing]"), or:
 - Run the "whatis" slash command ("/whatis [thing]")
+
+# Installation
+
+https://discord.com/oauth2/authorize?client_id=1431361391952007250
