@@ -13,13 +13,17 @@ intents.messages = True
 bot = commands.Bot(command_prefix="wb.", intents=intents, help_command=None)
 load_dotenv()
 
+useragent = os.getenv("useragent")
+if not useragent:
+    useragent = "Discord WikiBot (https://github.com/rock3tsprocket/wikipedia-bot-discord)"
+
 @bot.hybrid_command(name="help", description="How to use the bot")
 async def help(ctx):
     await ctx.send(f"`@{bot.user.display_name} what is [something]`: Searches for the specified Wikipedia page\n"
               "`/whatis [something]` (slash command): Same thing as above command")
 
 def get_wikipedia_article(title):
-    headers = { "User-Agent": "Discord WikiBot (rock-pie@hotmail.com)" }
+    headers = { "User-Agent": useragent}
     params = { "q": title.replace(" ", "_"), "limit": "1" }
 
     r = requests.get("https://api.wikimedia.org/core/v1/wikipedia/en/search/title", headers=headers, params=params )
